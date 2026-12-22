@@ -94,6 +94,9 @@ namespace SharpGLTF.Geometry
             return txt;
         }
 
+        #if NET6_0_OR_GREATER
+        [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "Debugger display only: a method that trimming removed displays as nothing.")]
+        #endif
         private static string _GetDebuggerDisplayTextFrom(Object o)
         {
             if (o is VertexEmpty) return string.Empty;

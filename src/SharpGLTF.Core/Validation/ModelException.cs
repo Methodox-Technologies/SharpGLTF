@@ -30,15 +30,10 @@ namespace SharpGLTF.Validation
         {
             if (target == null) return message;
 
-            // TODO: LogicalIndex property should be decorated with DynamicAccess
+            var targetTypeInfo = target.GetType();
 
-            var targetTypeInfo = target.GetType().GetTypeInfo();            
-
-            var logicalIndexProp = targetTypeInfo.GetProperty("LogicalIndex");
-
-            var logicalIndex = logicalIndexProp != null
-                ? (int)logicalIndexProp.GetValue(target)
-                : -1;
+            // Asked through the interface rather than by reflecting on the property, which trimming and NativeAOT can remove.
+            var logicalIndex = target is Collections.IChildOfList child ? child.LogicalIndex : -1;
 
             if (logicalIndex >= 0) return $"{targetTypeInfo.Name}[{logicalIndex}] {message}";
 

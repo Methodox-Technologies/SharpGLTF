@@ -14,13 +14,15 @@
   <PropertyGroup>
     <LangVersion>10.0</LangVersion>
     <IsPackable>true</IsPackable>
+    <!-- The upstream release this branch is made from, and the fork's own revision of it. -->
+    <Version Condition=" '$(Version)' == '' ">1.0.6.1</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(TargetFramework)' == 'net6.0' ">
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
 
-  <PropertyGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
+  <PropertyGroup Condition=" '$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net10.0' ">
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
@@ -45,7 +47,8 @@
     https://docs.microsoft.com/es-es/visualstudio/code-quality/migrate-from-fxcop-analyzers-to-net-analyzers?view=vs-2022#migration-steps
     -->
     
-    <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+    <!-- Every rule when SharpGLTF.slnx is built; the defaults when another repository builds these projects from source, whose log these warnings would fill. -->
+    <AnalysisMode Condition=" '$(SolutionName)' == 'SharpGLTF' ">AllEnabledByDefault</AnalysisMode>
     <!-- <CodeAnalysisRuleSet>$(MsBuildThisFileDirectory)..\solution.ruleset</CodeAnalysisRuleSet>  -->  
     
   </PropertyGroup>

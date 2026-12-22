@@ -105,14 +105,7 @@ namespace SharpGLTF.Validation
 
             var name = target.GetType().Name;
 
-            var pinfo = target.GetType().GetProperty("LogicalIndex");
-
-            if (pinfo != null)
-            {
-                var idx = pinfo.GetValue(target);
-
-                name += $"[{idx}]";
-            }
+            if (target is Collections.IChildOfList child) name += $"[{child.LogicalIndex}]";
 
             return name + this.ToString();
         }
